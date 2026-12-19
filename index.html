@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Chat simples que funciona no navegador (PWA) e no terminal. Mensagens apenas na sessão — nada é salvo.">
+  <title>Chat Web + Terminal</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Tela de entrada: nome + sala (vale só para esta aba/sessão) -->
+  <main id="tela-entrada" class="tela-central">
+    <section class="cartao" aria-labelledby="titulo-app">
+      <div class="logo" aria-hidden="true">💬</div>
+      <h1 id="titulo-app">Chat Web + Terminal</h1>
+      <p class="subtitulo">Converse pelo navegador ou pelo terminal — na mesma sala.</p>
+
+      <form id="form-entrada">
+        <label for="input-nome">Seu nome</label>
+        <input id="input-nome" type="text" maxlength="30" placeholder="Ex.: Maria" autocomplete="nickname" required>
+
+        <label for="input-sala">Sala</label>
+        <input id="input-sala" type="text" maxlength="40" placeholder="geral" autocomplete="off">
+
+        <button type="submit" class="btn-primario">Entrar na sala</button>
+      </form>
+
+      <p class="nota">
+        🔒 Sem banco de dados: as mensagens ficam <strong>só enquanto a sessão estiver
+        aberta</strong>. Fechou a aba, apagou tudo.
+      </p>
+      <p class="nota">
+        Para entrar pelo terminal na mesma sala (servidor rodando no PC anfitrião):<br>
+        <code>node cli/chat.js --servidor ws://IP-DA-VPN:8787/ws --nome SEU_NOME --sala SUA_SALA</code>
+      </p>
+    </section>
+  </main>
+
+  <!-- Tela de chat -->
+  <main id="tela-chat" class="tela-chat" hidden>
+    <header class="cabecalho">
+      <button id="btn-sair" class="btn-icone" title="Sair da sala" aria-label="Sair da sala">←</button>
+      <div class="cabecalho-info">
+        <h1 id="titulo-sala">#geral</h1>
+        <p class="status-linha">
+          <span id="ponto-status" class="ponto ponto-conectando" aria-hidden="true"></span>
+          <span id="texto-status">Conectando…</span>
+          <span id="texto-online" class="online"></span>
+        </p>
+      </div>
+      <button id="btn-notificacao" class="btn-icone" title="Ativar notificações" aria-label="Ativar notificações" hidden>🔕</button>
+      <button id="btn-instalar" class="btn-icone" title="Instalar aplicativo" aria-label="Instalar aplicativo" hidden>📲</button>
+    </header>
+
+    <section id="mensagens" class="mensagens" aria-live="polite" aria-label="Mensagens da sala"></section>
+    <p id="digitando" class="digitando" hidden></p>
+
+    <form id="form-mensagem" class="barra-envio">
+      <input id="input-mensagem" type="text" maxlength="500" placeholder="Digite uma mensagem…" autocomplete="off"
+             aria-label="Digite uma mensagem">
+      <button type="submit" class="btn-enviar" aria-label="Enviar mensagem">➤</button>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
